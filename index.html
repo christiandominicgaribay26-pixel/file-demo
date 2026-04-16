@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration Hub | Garibay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #00d2ff;
+            --glass: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top right, #1e3c72, #2a5298, #0f2027);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Container */
+        .dashboard {
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(15, 32, 39, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .project-badge {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+        font-size: 2.5rem;
+        margin: 0;
+        background: linear-gradient(to bottom, #fff, #bdc3c7);
+    
+
+       -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+
+    
+        background-clip: text;
+        color: transparent; 
+        }
+
+        .student-tag {
+            margin-top: 10px;
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* File List Items */
+        .file-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .btn-open {
+            background: var(--accent);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-open:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* Live Preview Panel */
+        .preview-window {
+            background: #000;
+            border-radius: 15px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-window img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            background: #1a1a1a;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-sizing: border-box;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background: #2ed573;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .dashboard { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="header">
+        <div class="project-badge">Hosting Demonstration Project</div>
+        <h1>File & Web Server Integration</h1>
+        <div class="student-tag">
+            <i class="fas fa-user-circle"></i> CHRISTIAN DOMINIC GARIBAY | BSIT 3-F1
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cloud"></i>
+                <div>
+                    <div style="font-weight: bold;">File Server</div>
+                    <div style="font-size: 0.7rem; color: #888;">Google Drive • External Storage</div>
+                </div>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 20px; text-align: left;">
+                <i class="fas fa-info-circle"></i> Ang mga files na ito ay naka-store externally. Tinatawag sila ng web server gamit ang Direct Public URLs.
+            </p>
+
+            <div class="file-item">
+                <div class="file-info">
+                    <i class="fas fa-image" style="color: #ff9f43;"></i>
+                    <div>
+                        <div style="font-size: 0.9rem;">Sample Image</div>
+                        <div style="font-size: 0.7rem; color: #777;">JPEG/PNG Image File</div>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1tKNICioF1uvnfJOizdevszryCZhpWhN6/view?usp=sharing" target="_blank" class="btn-open">
+                    <i class="fas fa-external-link-alt"></i> OPEN
+                </a>
+            </div>
+
+            <div class="file-item">
+                <div class="file-info">
+                    <i class="fas fa-file-lines" style="color: #2ed573;"></i>
+                    <div>
+                        <div style="font-size: 0.9rem;">Project Info</div>
+                        <div style="font-size: 0.7rem; color: #777;">System Documentation</div>
+                    </div>
+                </div>
+                <a href="https://docs.google.com/document/d/1THwBP5n84k1hb9U6uNKu91Q98NGfaMm1ZmePVmIzsQQ/edit?usp=sharing" target="_blank" class="btn-open">
+                    <i class="fas fa-external-link-alt"></i> OPEN
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-network-wired"></i>
+                <div>
+                    <div style="font-weight: bold;">Web Server Output</div>
+                    <div style="font-size: 0.7rem; color: #888;">GitHub Pages • Live Preview</div>
+                </div>
+            </div>
+
+            <div class="preview-window">
+                <div class="status-bar">
+                    <div class="dot"></div>
+                    <span>LIVE PREVIEW PANEL</span>
+                </div>
+                
+                <img src="https://lh3.googleusercontent.com/u/0/d/1tKNICioF1uvnfJOizdevszryCZhpWhN6" alt="File Server Asset">
+                
+                <div style="margin-top: 15px; font-size: 0.8rem; color: #888;">
+                    Asset fetched successfully from Cloud Node
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <p style="font-size: 0.8rem; color: #888;">System Status: <span style="color: #2ed573;">Operational</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; font-size: 0.7rem; color: #555;">
+        © 2026 BSIT Networking & Web Systems | University Project
+    </div>
+</div>
+
+</body>
+</html>
